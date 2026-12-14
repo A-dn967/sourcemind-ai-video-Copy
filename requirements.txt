@@ -1,4 +1,6 @@
 streamlit>=1.40,<2
-google-genai>=2.0,<4
+google-genai>=2.33.0,<3
 Pillow>=10.0,<13
 imageio-ffmpeg>=0.5.1,<1
+requests>=2.31,<3
+youtube-transcript-api>=1.2,<2

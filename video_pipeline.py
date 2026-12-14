@@ -76,21 +76,7 @@ def _get_transcript(url: str) -> str:
             if txt:
                 stamp = max(0, int(float(start or 0)))
                 pieces.append(f"[{stamp // 60:02d}:{stamp % 60:02d}] {txt}")
-        result = "\n".join(pieces)
-        if len(result) < 80:
-            raise ValueError("The transcript is empty or too short.")
-        return result[:90000]
-    except Exception as exc:
-        raise PipelineError(
-            "Could not retrieve captions for this video. Use a public video with captions enabled. "
-            "Some videos block transcript access. Details: " + str(exc)[:250]
-        ) from exc
-
-
-def _client(api_key: str):
-    if not api_key:
-        raise PipelineError("GEMINI_API_KEY is missing. Add it in Streamlit Secrets.")
-    try:
+        result
         from google import genai
         return genai.Client(api_key=api_key)
     except Exception as exc:
